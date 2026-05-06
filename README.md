@@ -12,14 +12,6 @@ The first public release is available for Windows.
 
 Download the latest installer from the [Releases page](https://github.com/FixAdmin/AiWorlding/releases/latest).
 
-For most users:
-
-- `AIWORLDING_0.1.0_x64-setup.exe`
-
-For managed or administrator installation workflows:
-
-- `AIWORLDING_0.1.0_x64_en-US.msi`
-
 ## Platform Availability
 
 | Platform | Status |
