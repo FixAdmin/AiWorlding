@@ -1,119 +1,112 @@
 # AIWORLDING
 
-**AIWORLDING is a local-first AI roleplay engine built to push long-form roleplay as far as possible on your own computer.**
+AIWORLDING is a Windows app for creating and playing text-based RPGs with AI.
 
-AIWORLDING is a desktop environment for deep interactive roleplay: custom roleplay markup, persistent memory, lorebooks, branching conversations, quest and inventory mechanics, character state, narrative control, and smart context workflows powered by semantic retrieval.
+[Download for Windows](https://www.aiworlding.app/en/download) · [Website](https://www.aiworlding.app/en) · [User Guide](https://www.aiworlding.app/docs?lang=en)
 
-The goal is simple: make AI roleplay feel less like prompt management and more like a living world.
+![A Guildmaster session with character dialogue, an inventory update, chat context, and generation settings](images/guildmaster-chat.png)
 
-## Download
+## What you can do
 
-The first public release is available for Windows.
+- **Import a character or create one in the AI Editor.** AIWORLDING can import cards in popular formats, including PNG, JSON, YAML, and CharX.
+- **Create your own persona.** Make the character you play as and give them active in-game abilities.
+- **Use an agent to translate and adapt greetings.** The first message sets the pattern for the ones that follow. Adapt greetings to the format or language you want using your own rules.
+- **Build the roleplay you have in mind.** Assemble the prompt in the app and add instructions and injections wherever you need them. Configure background agents that develop the story in a particular chat. The Smart Context Engine lets you control the context and set token budgets for almost every feature.
+- **Build your own game mechanics.** Leave the tricky calculations to the game runtime. A math error from the LLM can knock the story out of sync. The runtime can track inventory, in-game time, or the state of mechanics you invented, and saves snapshots to keep that state up to date. Use the prompt to teach the LLM how to work with the runtime.
+- **Write dynamic instructions for different scenes.** [Prompt Router](#prompt-router)
+- **Give a separate agent the job of planning story arcs.** [Narrative Director](#narrative-director)
+- **Generate images and keep them locally.** Generate images right in the story and use Prompt Vault to browse everything you've saved. Any image that makes it into AIWORLDING is saved locally for good.
+- **Local server.** Keep playing in your browser on any device on the same local network while AIWORLDING runs on your PC.
+- **Make your own roleplay benchmarks.** Save the full request payloads behind messages you want to test. Run the same test on different models and compare the results in a structured report.
 
-Download the latest installer from the [Releases page](https://github.com/FixAdmin/AiWorlding/releases/latest).
+The guide covers [many other mechanics](https://www.aiworlding.app/docs?lang=en), from how text appears in chat to what goes into the context and how the story looks.
 
-## Platform Availability
+![AIWORLDING Gallery with character cards](images/gallery.png)
 
-| Platform | Status |
-| --- | --- |
-| Windows | Available |
-| macOS | Not available in this release |
-| Linux | Not available in this release |
+## How the main features work
 
-## What AIWORLDING Is
+### Smart Context Engine
 
-AIWORLDING is built around the idea that serious AI roleplay needs more than messages.
+On every turn, the Smart Context Engine builds a single request from your message, the current scene, and relevant memories. The graph shows the story growing, and the panel on the right shows what goes into the request.
 
-A good roleplay session needs continuity. Characters need memory. Lore needs structure. The world should be able to track what happened, what changed, what quests are active, what items exist, who knows what, and how the current scene connects to the wider story.
+[![Smart Context Engine showing story growth and how a request is assembled](images/smart-context-engine-detail.gif)](images/smart-context-engine.gif)
 
-AIWORLDING is an attempt to turn that into a real local desktop system.
+### Dynamic Lorebooks
 
-## Core Experience
+Say you started with a card that describes one character well. Now there are ten different characters in your story, and everything you know about them is buried in the chat. That hardly seems fair.
 
-### Local-first roleplay
+That's why we made Dynamic Lorebooks fully customizable. After a chapter is summarized, a separate agent looks for facts and writes full entries about characters or anything else worth remembering. When something changes in the story, the agent can add to an entry or rewrite it to keep it current.
 
-AIWORLDING runs as a desktop application. Your roleplay workspace, characters, lore, settings, and story data are designed to live locally on your machine.
+You can start with one character and end up with an entire universe that grew out of one chat.
 
-External model/provider behavior depends on your configuration, but the application itself is built around a local-first workflow instead of a hosted service.
+### Prompt Router
 
-### Smart memory with RAG
+When a card follows the same instruction for the whole story, the plot starts to feel predictable and repetitive. Sooner or later, you notice it. The story can adapt as you play when you don't have to keep switching instructions yourself.
 
-Long roleplay breaks when the model loses track of context.
+In AIWORLDING, Prompt Router handles this with temporary instructions. Write an instruction for a particular genre or scene, then call it yourself or let it activate based on what's happening. If the instruction that gets picked has several variants, the router randomly chooses one. That's how semantic randomness works.
 
-AIWORLDING is built around semantic memory and retrieval workflows so relevant lore, previous events, character details, and world information can be brought back into context when they matter.
+A card can have dozens of instructions available in the same story. Only the ones that activate go into the prompt, so the context doesn't grow with the whole stack. The same set of instructions can produce different stories.
 
-The goal is not just a bigger prompt. The goal is smarter context.
+Prompt Router can also analyze your messages across chats. Run the analysis to see which phrases you repeat most often, even when you word them a little differently each time. You can read examples of similar messages and use a suggested phrase as an anchor for an instruction.
 
-### Custom roleplay markup
+### Narrative Director
 
-AIWORLDING uses custom roleplay-oriented markup and service tags to give structure to narrative output.
+There's often a point where you have to decide where the plot goes yourself. The story stops feeling like a story when all it does is echo what you ask for.
 
-This enables the app to distinguish narration, speakers, mechanics, world events, inventory changes, quest updates, and other roleplay-specific signals instead of treating everything as plain text.
+Narrative Director can take past events or details from the card and build a plot thread the main narrator wouldn't have picked up on its own.
 
-### Roleplay mechanics
+Coming up with what happens next is easy. Following through on a decision you made long ago, giving your companion a quest of their own, or setting up an event as part of a full arc with later beats planned ahead takes a different kind of work. The main narrator wasn't built to do that on its own. That's why we made Narrative Director.
 
-AIWORLDING is designed for interactive mechanics such as:
+## RAG in AIWORLDING
 
-- quests
-- inventory
-- world state
-- speaker tags
-- lorebook activation
-- character state
-- branching conversations
-- narrative events
-- structured memory updates
+Once you've set up embeddings, almost everything in your chat is indexed. Each message you write and every chapter summary are indexed alongside lorebook entries.
 
-These systems are meant to support the roleplay experience directly, not sit beside it as manual notes.
+- **Lorebooks.** Semantic search picks entries set to activate by meaning, including entries from the current chat's Dynamic Lorebook.
+- **Past chapter summaries.** If the current scene echoes an earlier chapter, its detailed summary can come back into the prompt.
+- **Semantic flashbacks.** Search can find an old line you wrote or a bit of dialogue if those messages haven't been summarized yet.
+- **Prompt Router.** The router matches the current scene to an instruction's semantic anchors and adds the instruction to the prompt.
 
-### Lorebooks and world knowledge
+RAG sometimes surfaces facts that have little to do with the current scene. We decided to make use of that randomness. Relevant facts keep the story consistent and in order. A less obvious detail from the past or the lore can give the story fuel for an unexpected turn. You can set similarity thresholds for lorebooks, chapters, and messages separately.
 
-AIWORLDING supports structured lore and world information so long-running settings can stay coherent.
+## Design philosophy
 
-Lore is not just stored. It is meant to become part of the context system, available when the current scene needs it.
+### The whole prompt is built for one reply
 
-### Branching conversations
+The LLM gets the whole prompt and gives us one reply. We designed the runtime around that. On every turn, we try to fit as much useful information as we can into the prompt so the model can give a better reply to what's happening right now. Sometimes we make deliberate trade-offs to keep what the reply needs and save input tokens.
 
-Roleplay often needs alternate paths, retries, forks, and variants.
+The runtime builds one good reply at a time. Put those replies together and you get a story you want to play.
 
-AIWORLDING is built with conversation branching in mind, allowing sessions to evolve without forcing every experiment into one linear history.
+### The story has to stay consistent
 
-## Why It Exists
+If the AI gets a fact from the past wrong, mixes up dates, or forgets a detail, it breaks the feel of the story and pulls you out of it. We designed the context to give the model events in the right order, with enough detail to keep the story straight.
 
-Most AI roleplay tools are built around a single conversation stream.
+### All or nothing
 
-AIWORLDING is built around the full roleplay environment.
+There's no system-wide cap on how many summaries and lorebook entries you can keep. They can build up as long as you play, within any limits you set yourself. A summary that covers the very first message can still be part of your permanent context thousands of messages later. The runtime was designed for that.
 
-The ambition is to raise the roleplay experience by combining:
+You can use Volume Rollover at any point to start the cycle over. Think of your whole chat as the first season of a show. You start season two with a single summary of season one and the semantic knowledge you've built up. Details from season one can come back into context at any time through semantic search.
 
-- local desktop performance
-- structured world mechanics
-- semantic memory
-- customizable markup
-- smart context assembly
-- persistent lore and character systems
-- practical tools for long-form sessions
+### How the story looks matters
 
-The result is a roleplay workspace that is closer to an engine than a chat client.
+We designed the interface to go easy on your eyes, even during sessions that last for hours. We built our own text parser so well-formatted writing looks even better in chat, and kept the animations that matter smooth.
 
-## Current Release Status
+### Your content stays with you
 
-AIWORLDING is currently in an early public release stage.
+AIWORLDING stores your content on your own device. Your chats, characters, and any media you add or generate stay with you. You can always come back to your stories and what you've made.
 
-This release focuses on the Windows desktop build. Features, packaging, and platform support may change as the project evolves.
+### Every extra wait pulls you out of the story
 
-macOS and Linux builds are not available in this release.
+The runtime can perform millions of arithmetic operations in one turn. Before it sends the request, it picks out relevant events and lorebook entries, builds the prompt, and fits it into the token budget. Even with that much work, preparing the request can take only a small fraction of the time it takes to get the finished reply. When the reply arrives, the runtime reads the game mechanic commands and saves changes to the world state.
 
-## Verification
+In a regular roleplay chat, the runtime sends the provider one assembled request, without a tool loop or a wait for extra model calls. One well-built payload gets one reply.
 
-SHA-256 checksums are included with each release:
+## Getting started
 
-- `SHA256SUMS.txt`
+1. [Download and install AIWORLDING for Windows](https://www.aiworlding.app/en/download).
+2. In **Settings → API**, connect a model through a provider or a compatible local server.
+3. In **Settings → Embeddings**, set up an embedding model to search lorebooks and past chapters by meaning. [Set up embeddings](https://www.aiworlding.app/docs?lang=en#embeddings)
+4. Open a character card in **Gallery** and select **Start Chat**.
 
-## Third-Party Notices
+Your cards and chat history are stored on your PC. If you use a cloud model, requests are sent to the provider you select.
 
-Third-party license notices are included with each release:
-
-- `THIRD_PARTY_NOTICES.txt`
-
-- `THIRD_PARTY_NOTICES.txt`
+This repository hosts [Windows installers and release notes](https://github.com/FixAdmin/AiWorlding/releases).
