@@ -70,6 +70,8 @@ RAG sometimes surfaces facts that have little to do with the current scene. We d
 
 ## Design philosophy
 
+As much determinism as possible where precision matters, and as much freedom as possible for the LLM where creativity matters. We think it’s unacceptable to make the model do complex calculations that a deterministic runtime can handle. Giving those calculations to the runtime saves time and tokens. The model gets to do what it does best — tell the story, one reply at a time.
+
 ### The whole prompt is built for one reply
 
 The LLM gets the whole prompt and gives us one reply. We designed the runtime around that. On every turn, we try to fit as much useful information as we can into the prompt so the model can give a better reply to what's happening right now. Sometimes we make deliberate trade-offs to keep what the reply needs and save input tokens.
