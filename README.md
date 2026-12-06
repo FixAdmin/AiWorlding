@@ -70,7 +70,7 @@ RAG sometimes surfaces facts that have little to do with the current scene. We d
 
 ## Design philosophy
 
-As much determinism as possible where precision matters, and as much freedom as possible for the LLM where creativity matters. We think it’s unacceptable to make the model do complex calculations that a deterministic runtime can handle. Giving those calculations to the runtime saves time and tokens. The model gets to do what it does best — tell the story, one reply at a time.
+We take a defensive engineering approach. We expect the model to make mistakes, so we designed the runtime to limit how much those mistakes can affect the game state. The runtime handles calculations and keeps track of in-game time and inventory. The model has room to do what it does best — tell the story, one reply at a time.
 
 ### The whole prompt is built for one reply
 
