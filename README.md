@@ -2,7 +2,7 @@
 
 AIWORLDING is a Windows app for creating and playing text-based RPGs with AI.
 
-[Download for Windows](https://www.aiworlding.app/en/download) · [Website](https://www.aiworlding.app/en) · [User Guide](https://www.aiworlding.app/docs?lang=en)
+[Download for Windows](https://www.aiworlding.app/en/download) · [Website](https://www.aiworlding.app/en) · [User Guide](docs/README.md)
 
 ![A Guildmaster session with character dialogue, an inventory update, chat context, and generation settings](images/guildmaster-chat.png)
 
@@ -19,7 +19,7 @@ AIWORLDING is a Windows app for creating and playing text-based RPGs with AI.
 - **Local server.** Keep playing in your browser on any device on the same local network while AIWORLDING runs on your PC.
 - **Make your own roleplay benchmarks.** Save the full request payloads behind messages you want to test. Run the same test on different models and compare the results in a structured report.
 
-The guide covers [many other mechanics](https://www.aiworlding.app/docs?lang=en), from how text appears in chat to what goes into the context and how the story looks.
+The guide covers [many other mechanics](docs/README.md), from how text appears in chat to what goes into the context and how the story looks.
 
 ![AIWORLDING Gallery with character cards](images/gallery.png)
 
@@ -106,7 +106,7 @@ In a regular roleplay chat, the runtime sends the provider one assembled request
 
 1. [Download and install AIWORLDING for Windows](https://www.aiworlding.app/en/download).
 2. In **Settings → API**, connect a model through a provider or a compatible local server.
-3. In **Settings → Embeddings**, set up an embedding model to search lorebooks and past chapters by meaning. [Set up embeddings](https://www.aiworlding.app/docs?lang=en#embeddings)
+3. In **Settings → Embeddings**, set up an embedding model to search lorebooks and past chapters by meaning. [Set up embeddings](docs/embeddings.md)
 4. Open a character card in **Gallery** and select **Start Chat**.
 
 Your cards and chat history are stored on your PC. If you use a cloud model, requests are sent to the provider you select.
