@@ -6,6 +6,8 @@ Character, persona, API profile, and Lorebook each control a separate part of th
 
 ## History, context, and world state
 
+**AIWORLDING is a narrator-driven game runtime.** A normal turn centers on a single response from the narrator. In that response, the narrator continues the scene and uses commands to specify what changed in the world. For example, a guard hands you a pass, and a command in the same response adds it to your inventory. The engine validates the commands, applies them according to the game rules, and records the changes against the selected reply variant.
+
 Every conversation has three parts: the message thread on screen, the prompt assembled for the model, and world state such as the clock, items, or quests.
 
 If a character writes that they handed you a key, that happened in the story text. The item only enters your Inventory if the reply also emits a recognized command. Older messages always stay in the chat, even when they no longer fit verbatim into the next prompt.
