@@ -81,7 +81,7 @@ If no Lorebook is attached to the character yet, a quick **Create lorebook** but
 
 Import accepts native **AIWORLDING lorepack JSON** files and the compatible **Chub/SillyTavern world_info JSON** format: `entries` parses as a list or object, `key`, `keys`, and `keywords` merge with `keysecondary`/`secondary_keys`, `constant=true` becomes **Always Active**, and `disable=true` disables the entry.
 
-Exporting a **lorepack** writes out the selected Lorebook, its entries, and link metadata. These actions transfer individual Lorebooks only: full workspace archives, the hidden Worlds section, and legacy Studio are not imported.
+Exporting a **lorepack** writes out the selected Lorebook, its entries, and link metadata.
 
 <a name="section-backup"></a>
 

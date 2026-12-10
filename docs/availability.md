@@ -1,6 +1,6 @@
 # Feature Availability
 
-What each feature needs to run: a toggle, a connected model, or a built index. Also lists hidden sections.
+What each feature needs to run: a toggle, a connected model, or a built index.
 
 <a name="section-availability-meaning"></a>
 
@@ -50,9 +50,9 @@ Limits in the preview build are covered in [Demo vs Full Edition](preview-editio
 
 <a name="section-not-current"></a>
 
-## Hidden and unavailable sections
+## Current version limits
 
-Worlds is hidden in Gallery. Studio is archived, and Workspace is not ready yet. Full database-and-chat bundle export to .aiw, cloud sync, and third-party plugin installation are not supported.
+Full database-and-chat bundle export to .aiw, cloud sync, and third-party plugin installation are not supported.
 
 ## See also
 
