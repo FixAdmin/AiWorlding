@@ -104,18 +104,149 @@ In a regular roleplay chat, the runtime sends the provider one assembled request
 
 ## How a turn works
 
-AIWORLDING builds a request from the scene, relevant memories, and the current game state. In an ordinary turn, the narrator writes the scene and sends game commands in one reply. The engine validates the commands and saves their effects with that reply. Switching to a saved alternative restores its state for the next turn.
+An ordinary turn takes one narrator call. Context Pyramid assembles the scene, memories, rules, and world state. The narrator sends back the scene and its game commands together. The runtime applies the commands and saves their effects with that reply. Switch to another saved reply and the next request uses that reply’s clock, inventory, and active notes. The same clock drives story deadlines, while background jobs prepare summaries, lore, and future scenes.
+
+[Open the interactive map](https://www.aiworlding.app/docs/architecture-diagrams/viewer.html?map=architecture-map&lang=en) · [Read the architecture guide](docs/runtime-approach.md)
 
 ```mermaid
-flowchart LR
-    P["Player action"] --> C["Build context"]
-    C --> N["Narrator"]
-    N -->|Scene and commands| R["Apply game rules"]
-    R --> S["Save effects with reply"]
-    S -->|Selected state| C
-```
+flowchart TB
+  player["Player turn<br/>Action or dialogue"]
+  prompt["Context Pyramid and request assembly<br/>Block order, roles, and boundaries<br/>Provider request format"]
+  narrator["Narrator<br/>One model call per ordinary turn"]
+  response["One reply<br/>Scene and game commands"]
+  parser["Reply parser<br/>Commands embedded in prose<br/>Examples remain text"]
+  commit["Validate and save accepted effects<br/>Journal tied to the reply variant<br/>Write failures roll back the transaction"]
+  clock["WORLD CLOCK<br/>Story day, time of day, and elapsed time"]
+  active["ACTIVE TIMELINE<br/>Selected variants and accepted effects"]
+  subgraph cluster_input["Context before the turn"]
+    setup["Card, persona, and presets<br/>Characters and author rules"]
+    author["Start Correction and Tool Prompt<br/>Opening or recurring instructions<br/>Card command reference"]
+    stateupdate["State Update<br/>Insert current mechanic values<br/>Pin new versions near the corresponding turn"]
+    lore["Lorebooks<br/>Activation, priority, and budget"]
+    recent["Recent history and Smart Context<br/>Select scenes and summaries<br/>Fit the request budget"]
+    recall["Semantic dialogue recall<br/>Optional compression after retrieval<br/>Player lines stay verbatim"]
+    earlier["Earlier Player Lines<br/>Verbatim lines within a character limit<br/>Grouped by story day"]
+    summarytime["Permanent summary age labels<br/>Age measured in story time<br/>Refreshed when a summary is published"]
+    router["Prompt Router<br/>Keywords, semantic anchors, or manual selection<br/>V2 pins rules at their activation turn"]
+    scene["Scene Direction<br/>Pins its position in history at activation<br/>Holds that position on later requests"]
+    rules["Editable instructions<br/>When to request an illustration<br/>When to suggest a player reply"]
+    dice["Optional persona D20 check<br/>Roll before calling the model<br/>Include the result in the request"]
+    skill["Selected persona skill<br/>One text instruction per turn<br/>Cooldown starts after saving the reply"]
+    view["Prompt Preview<br/>Request blocks and first cache break<br/>Provider cache metrics"]
+  end
 
-[Read the architecture guide](docs/runtime-approach.md) · [Explore the full interactive map](https://www.aiworlding.app/docs/architecture-diagrams/viewer.html?map=architecture-map&lang=en)
+  subgraph cluster_state["State and shared game clock"]
+    inventory["Inventory and quests<br/>Balances, progress, and explicit rewards"]
+    notes["Runtime Notes<br/>Available until they expire in story time"]
+    custom["Time-dependent mechanics<br/>Resources and skill cooldowns"]
+    director["Narrative Director<br/>Timeline, deadlines, and transition rules<br/>Current directive"]
+    snapshot["State for the next request<br/>Clock, mechanics, and active notes"]
+  end
+
+  subgraph cluster_history["Reply variants and continuation"]
+    rendered["Reply and System update<br/>Cleaned text and accepted effects"]
+    select["Select a saved reply<br/>Replay effects without a model call"]
+    regenerate["Regenerate<br/>Generate from the state before that reply"]
+    fork["Fork from the selected point<br/>Copy the story up to the branch point"]
+    volume["Optional Volume Rollover<br/>Player confirms the background task<br/>Carry over canon, state, and elapsed time"]
+  end
+
+  subgraph cluster_memory["Background memory and planning"]
+    chapters["Chapter boundaries<br/>Token budget and story time jumps"]
+    evidence["Closed chapter snapshot<br/>Shared rules and full chapter text"]
+    summarize["Summarizer<br/>Full and short summaries<br/>Optional note"]
+    summarynotes["Summary Notes<br/>Recent notes follow permanent summaries<br/>Count limit and shared budget"]
+    dynamic["Dynamic Chat Lorebook<br/>Task instructions follow the chapter<br/>Create or update facts"]
+    index["Semantic index<br/>Search past scenes and chapters"]
+    planner["Scenario planner<br/>Chapters, summaries, and world state<br/>Separate model call for a new arc"]
+    cache["Provider prompt cache<br/>Reuse the shared request prefix"]
+    previous["Canon from previous volumes<br/>Condensed history for the next volume"]
+  end
+
+  subgraph cluster_response["Reply processing"]
+    speakers["Speaker tags<br/>Parse names while streaming<br/>Variant-level assignments and chat colors"]
+    corrections["Turn Corrections<br/>Check the cleaned reply<br/>One-time instruction for the next turn"]
+    choices["Suggested Replies<br/>Stored with the reply variant<br/>Selected suggestion becomes the player’s turn"]
+    image["Illustration request<br/>Check settings and cooldown<br/>Queue an image job"]
+    media["Local media storage<br/>Generated images and chat attachments<br/>Cache supported linked images"]
+  end
+
+
+  player --> prompt
+  prompt -->|Build request| narrator
+  narrator --> response
+  response --> parser
+  parser -->|Commands in order| commit
+  commit -->|Effects saved with the reply| active
+  active -->|Apply or restore the time| clock
+  setup --> prompt
+  setup --> author
+  author --> prompt
+  snapshot --> stateupdate
+  stateupdate -->|Version anchored near its turn| prompt
+  lore --> prompt
+  recent --> prompt
+  recall --> recent
+  earlier --> prompt
+  summarytime -->|Age at summary publication| prompt
+  summarynotes --> prompt
+  rules --> prompt
+  dice --> prompt
+  player --> skill
+  skill --> prompt
+  clock -->|Check skill availability| skill
+  player --> router
+  router --> prompt
+  director --> scene
+  scene -->|Entry in prompt history| prompt
+  prompt --> view
+  active --> inventory
+  active --> notes
+  active --> director
+  clock -->|Note expiry| notes
+  clock --> custom
+  clock -->|Deadline and activation| director
+  clock --> snapshot
+  inventory --> snapshot
+  notes --> snapshot
+  custom --> snapshot
+  snapshot --> prompt
+  clock --> router
+  clock --> recent
+  active --> rendered
+  response --> speakers
+  speakers --> rendered
+  speakers --> prompt
+  active --> corrections
+  corrections -->|One-time correction for the next turn| prompt
+  parser --> choices
+  choices --> player
+  commit --> image
+  image -->|Generated illustration| media
+  media --> rendered
+  select -->|Replay accepted effects| active
+  regenerate --> prompt
+  active --> fork
+  active --> volume
+  active -->|Selected history| chapters
+  clock --> chapters
+  chapters -->|Closed chapter snapshot| evidence
+  evidence -->|Chapter and summary instructions| summarize
+  evidence -->|Same chapter and lorebook instructions| dynamic
+  evidence -.->|Shared request prefix| cache
+  summarize --> index
+  active --> index
+  index --> recall
+  active --> earlier
+  summarize --> summarytime
+  summarize --> summarynotes
+  dynamic --> lore
+  summarize --> planner
+  snapshot --> planner
+  planner -->|Saved arc and directives| director
+  volume --> previous
+  previous --> recent
+```
 
 ## Getting started
 
