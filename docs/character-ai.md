@@ -42,9 +42,9 @@ On exit, the editor saves the session chat and commits card changes; if a critic
 
 ## Edit a card in an external chat
 
-In Full Edition, open **External chat** beside **Test** and choose **Copy workflow**. Paste it into the AI chat you use and ask for the change you want. If your assistant works with files, choose **Download workflow (.md)**.
+Open the full version **External chat** next to **Test** and select **Copy the workflow**Put it in the chat with the AI you're using, and describe the correction you need. **Download the workflow (.md)**.
 
-Paste the returned JSON into the Character AI Editor input. For example, `{"format":"edits","edit":{"set":{"name":"Iona"}}}` renames the character to Iona. You can edit card text, greetings, linked Lorebooks and custom mechanics on AIWORLDING cards. Pasting saves valid edits immediately. Open **Review** to compare and undo them. If you changed the card in the app in the meantime, copy its current state back into the external chat.
+For example, `{"format":"edits","edit":{"set":{"name":"Marek"}}}` changes the character's name to Marek. The external chat can control the text of the cards, greetings, attached Lorebook, and AIWORLDING card mechanics. After you insert the edit, they are immediately saved. Open **Review**If you can change the card in the app, copy the current status to the external chat.
 
 <a name="section-apply"></a>
 
@@ -64,9 +64,9 @@ The figure shows the before-and-after diff view. The **Changes** list displays s
 
 ## Create portraits and greeting illustrations
 
-In Full Edition, configure an image source in [Settings → Image generation](images.md#section-source), then ask Character AI Editor to draw a portrait. For example, “Show me three portraits of this character in a lantern-lit archive.” Previews appear in the editor chat as each image finishes.
+In the main version, set the source to [Settings → Image generation](images.md#section-source) And ask the Character AI Editor to draw a portrait. For example, "Show me three portraits of this character in a narrow radio rifle.
 
-Choose **Set as avatar** from the menu on the portrait you want. To illustrate the opening scene, ask the editor to add a finished image to the first greeting. You can find the images and their prompts again under **Generated** in [Prompt Vault](vault.md), including when you’ve closed the editor.
+Select your favorite portrait from the menu **Set as avatar**To illustrate the opening scene , ask the editor to insert a ready-made image into the first greeting . **Generated** (c) [Prompt Vault](vault.md) And after the editor's shut down.
 
 <a name="section-session"></a>
 

@@ -14,12 +14,12 @@ Images add atmosphere to the story and do not change world state: a drawn key wi
 
 ## How an image is created
 
-1. You provide a short intent describing what to draw, such as "an old lighthouse on a rainy night".
-2. When Prompt Writer is enabled, a separate model expands the intent and adds style notes from your preset.
-3. The source profile sends the finished prompt to your chosen cloud service or local generator.
-4. The job card under the reply shows status, the finished illustration, or an error with retry buttons.
+1. You set a short intention: what to draw, for example, a self-service laundry before closing.
+2. With Prompt Writer enabled, a separate model unlocks the intent and adds style notes from your prefix.
+3. The source profile sends a ready request to the selected cloud service or local generator.
+4. The task card below the replica shows the status, the finished illustration, or the repeat button error.
 
-Keep in mind that a remote image source and Prompt Writer running through your Tools profile can make separate billed model calls.
+Keep in mind that an external source and Prompt Writer via Tools profile can make individual priced model calls.
 
 <a name="section-image-components"></a>
 
@@ -57,18 +57,18 @@ Finished images live in chat and in [Prompt Vault](vault.md). To discuss an imag
 
 ## Request an illustration in chat
 
-For manual generation, enter the `/imagen` command with a brief scene description. Connect an [image source](images.md#section-source) beforehand and wait for the character's current reply to finish.
+For manual generation, write `/imagen`'s command with a brief description of the scene. [The source of the images](images.md#section-source) and wait for the character's current response to be completed.
 
-1. Open the conversation and verify that the variant you want to illustrate is selected on the latest assistant reply.
-2. Start typing `/` and choose imagen, or type the command directly.
-3. After the command, describe the scene in one or two sentences, for example: `/imagen Stone bridge in rain, warm lantern light, view from the riverbank.`
-4. Send the command and watch the job card below the reply.
+1. Open the conversation and make sure that you have selected the right answer.
+2. Start with `/` and select the image or type the command manually.
+3. After the command, describe the scene in one or two sentences, such as: `/imagen Empty highway diner at 2 a.m. A neon sign flickers. The edge of the windshield is in frame.`
+4. Send a team and check the task card for answers.
 
-Keep the description focused on visual details: subjects, lighting, camera angle, and mood. Keys and profiles belong in settings. A command with no text will not start generation; the aliases `/image` and `/img` work as well.
+In the description, leave only the visual task: objects, light, angle and details. Keys and profiles are set in the settings. The command without text will not start the generation; aliases `/image` and `/img` also work.
 
-The illustration attaches to the open variant of the latest reply without adding an extra user message to the feed.
+The illustration is attached to the open version of the last answer; the command does not add any extra user replica to the tape.
 
-When Image Guidance is enabled, the model can also offer an illustration at a fitting point in the scene. The manual `/imagen` command does not need this setting.
+If Image Guidance is enabled, the model can also offer the illustration itself at the successful moment of the scene. `/imagen`'s manual command does not need this setting.
 
 <a name="section-source"></a>
 

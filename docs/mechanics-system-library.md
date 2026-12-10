@@ -28,30 +28,30 @@ View the full Model commands list for built-in systems directly on their cards u
 
 ## Built-in Quest vs. custom Task tracker
 
-Built-in Quest entries use offer cards, explicit acceptance, rewards, and the quest list in Persona Switcher. To start and close a built-in quest, the model uses the `<quest>` tag without a `track` attribute:
+Quest's built-in tasks work with offer cards, explicit acceptance, awards, and a list of quests in Persona Switcher. `<quest>` without an attribute `track`:
 
-| Action | XML command | What happens |
+| The action | XML command | What's going on? |
 | --- | --- | --- |
-| Offer a quest | `<quest name="return_lost_ring_to_jeanne" status="active" reward="gold +80">Find and return Jeanne's lost ring.</quest>` | Creates an offer card with text and reward; the quest becomes active only after you explicitly accept it. |
-| Close a quest | `<quest name="return_lost_ring_to_jeanne" status="completed" />` | Closes the quest with status completed (or failed, or cancelled). Closing a quest does not add the reward to Inventory: grant items with a separate `<item ... />` command. |
+| Provide a query | `<quest name="restore_north_relay" status="active" reward="credits +150">Replace the blown fuse on the north relay.</quest>` , please . | It creates an offer card with the text and the award; the quiz becomes active only after you have explicitly accepted it. |
+| Closing the query | `<quest name="restore_north_relay" status="completed" />` | Closes the completed (or failed, or cancelled) quiz. Closing the quiz does not add an award to the Inventory: assign items by a separate `<item ... />` command. |
 
-The custom Task tracker type is created as a separate Custom mechanic with its own key and a `track="key"` attribute in XML commands; its entries are stored separately from the built-in Quest list. [More about built-in quests and world state](mechanics.md#section-time).
+The user type of Task tracker is set as a separate Custom mechanic with its own key and `track="key"` attribute in XML commands; its records are stored separately from the built-in Quest list. [More about the tasks and the state of the world](mechanics.md#section-time).
 
 <a name="section-extra-mechanics-system-note-mechanics-system-note-use"></a>
 
 ## Create, update, or delete a note
 
-Open Custom Mechanics → System → Note to check Model commands. A repeat command with the same `name` replaces the note text and restarts its expiration timer from the current story clock.
+Open Custom Mechanics → System → Note to check the Model commands. A repeat command with the same name as `name` replaces the text of the note and restarts the timing from the current history hours.
 
-| Action | XML command example | Result |
+| The action | Example of XML command | The result |
 | --- | --- | --- |
-| Create | `<note name="guard_shift" ttl="3h 20m">Oleg is guarding the eastern gate alone.</note>` | Saves a fact about the guard shift for 3 story hours and 20 minutes. |
-| Update | `<note name="guard_shift" ttl="1h">Jeanne has joined Oleg at the eastern gate.</note>` | Replaces the text and sets a new 1-story-hour lifetime. |
-| Delete | `<note name="guard_shift" />` | Immediately removes the note from current state (`<delete note="guard_shift" />` also works). |
+| Creating | `<note name="night_dispatch" ttl="3h 20m">Pavel is alone at dispatch until 02:00.</note>` , please . | It keeps watch information for 3 hours and 20 minutes. |
+| Updating it | `<note name="night_dispatch" ttl="1h">Another dispatcher has relieved Pavel. Call the dispatch desk.</note>` , please . | Replaces the text and sets a new one-hour game deadline. |
+| Remove it | `<note name="night_dispatch" />` | Removes the note from the current state immediately (also works with the `<delete note="night_dispatch" />` tag). |
 
-> **Duration follows the story clock**
+> **Time follows game hours .**
 >
-> TTL duration counts against World Clock, so story time must be initialized in the chat for Note to work. Expired notes leave state, and rolling chat history back can restore a previously active note.
+> The TTL length is calculated by World Clock, so for Note to work in the chat, the game time must be initialized.
 
 <a name="section-extra-mechanics-system-note-mechanics-system-note-prompt"></a>
 

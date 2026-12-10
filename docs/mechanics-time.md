@@ -42,45 +42,43 @@ Once the first timestamp is saved, the clock appears in the chat header. On desk
 
 ## Where the starting time comes from
 
-The first greeting sets the starting point. If it includes `<time set="09:00" />`, the clock opens at that time; otherwise it uses the app's default start time (09:00 by default). Plain prose like "it was early morning" does not start the clock.
-
-In an older conversation whose greeting didn't record a time, the app initializes the starting clock when you send your first message.
+A greeting with `<time set="09:00" />` can set the clock. When Runtime Fallbacks is enabled, a greeting without a time command can start an unset clock at the configured starting time, 09:00 by default. An existing clock retains its time.
 
 <a name="section-mechanics-time-advance"></a>
 
 ## Advancing the clock manually or through dialogue
 
-Normally time advances after a model reply: long travel, sleep, or waiting jumps the clock forward by hours or days, while an ordinary exchange with no explicit time skip uses the default step (5 in-game minutes). For manual adjustments, use slash commands.
+After the model responds, the clock moves according to the time command. If there are no commands, the usual response moves the clock by Turn Time's step only when the automatic commands are turned on.
 
-1. Type `/` or `/time` in the message box.
-2. Select `/timeset` or `/timeadd` from the suggestions menu (press Tab to autocomplete).
-3. Enter the target time or duration and press Enter.
+1. Put `/` or `/time` in the message box.
+2. Select `/timeset` or `/timeadd` from the list of clues (Tab adds the command).
+3. Type the time or duration and click Enter.
 
-A manual command changes the clock only in the open chat; its text is neither added to chat history nor sent to the model. If the format is invalid, the menu shows a hint and keeps your text in the input box.
+The manual command changes the clock only in an open chat; the text does not appear in the correspondence and the model request. If the format is wrong, the menu will show a clue and leave the input in the field.
 
-| Command | Example | How it works |
+| The command | Example | How it works. |
 | --- | --- | --- |
-| `/timeset <HH:MM>` | `/timeset 9:00` | Accepts a time from `0:00` to `23:59` and advances the clock to the next occurrence of that time. If the clock is already at 09:00, it moves to 09:00 the next day. |
-| `/timeadd <delta>` | `/timeadd 2h 30m` | Adds a positive interval using `d` (days), `h` (hours), and `m` (minutes), such as `30m`, `1.5h`, `2h30m`, or `1d 2h`. |
+| `/timeset <HH:MM>` | `/timeset 9:00` | Takes time from `0:00` to `23:59` and moves the clock to the near future at this time, and if 09:00 is on the clock, she moves to 09:00 the next day. |
+| `/timeadd <delta>` | `/timeadd 2h 30m` | Adds a positive interval from the units `d` (day), `h` (hour) and `m` (minute), for example `30m`, `1.5h`, `2h30m` or `1d 2h`. |
 
-Whenever the clock moves, any time-dependent mechanics recalculate automatically. Manual commands are unavailable while the model is streaming; wait for the reply to finish first.
+As the clock moves, all the mechanics that depend on the time are recalculated, and while the model generates the response, the manual commands are unavailable, so wait until the flow ends.
 
 <a name="section-mechanics-time-xml"></a>
 
 ## Time commands in XML runtime
 
-When the story itself should set how long a scene takes, the model includes a `<time>` tag in its reply:
+When the length of the scene is to be determined by the story itself, the model adds the tag `<time>`:
 
-| XML command | Purpose |
+| XML command | The assignment |
 | --- | --- |
-| `<time set="09:00" />` | Initializes or syncs the time of day (useful in a first greeting). |
-| `<time add="30m" />` | Advances the clock by 30 minutes. |
-| `<time add="2h" />` | Logs a two-hour march, trip, or wait. |
-| `<time add="1d" />` | Skips a full in-game day. |
-| `<time add="3d" />` | Advances three story days and keeps the same time of day, such as from Day 2 at 18:00 to Day 5 at 18:00. |
-| `<time set="07:30" day="+3" />` | Moves the scene to 07:30 three story days later, such as from Day 2 at 18:00 to Day 5 at 07:30. |
+| `<time set="09:00" />` | Initiates or synchronizes the time of the day (comfortable for a first greeting). |
+| `<time add="30m" />` | Pushes the clock 30 minutes. |
+| `<time add="2h" />` | Takes into account a two-hour transition, a road trip or a wait. |
+| `<time add="1d" />` | Missing a full game day. |
+| `<time add="3d" />` | It moves the clock three game days in advance, keeping the time of day, like 18:00 from day two to 18:00 from day five. |
+| `<time set="07:30" day="+3" />` | Moves the scene to 07:30 three days after the game, like from 18:00's second day to 07:30's fifth. |
 
-Specify in your card instructions which scenes should move the clock noticeably more than casual talk, such as sleep, travel, or long waits ([where to put command rules](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select)). Describing a journey in prose without an XML command leaves only the fallback step on the clock. Open Gallery → Custom Mechanics → System → Time for the full list of examples.
+Please indicate in the instructions for which scenes the narrator needs a clear time command.[where to write the command format](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select)Without the XML command, the path description itself does not specify the length.
 
 <a name="section-mechanics-time-memory"></a>
 
@@ -92,20 +90,18 @@ Smart Context tags recalled memories and chapter summaries with labels like "two
 
 ## Fallback: when a reply omits duration
 
-If an assistant reply contains no valid time command, the character's fallback **Turn Time** step applies (or the app-wide default of 5 in-game minutes).
+Runtime Fallbacks is off by default. The switch is under **Parameters** in the technical panel. When enabled, the engine can apply **Turn Time** to a new narrator reply that omits a valid time command. The default app-wide step is five game minutes.
 
-| Situation | What happens to the clock |
+| Situation | Effect on the clock |
 | --- | --- |
-| First greeting with no time command | The clock starts at the app's default starting time (09:00 by default) without adding Turn Time. |
-| Assistant reply with no time command | The fallback step is added: with a 5-minute step, 09:00 becomes 09:05. |
-| Reply with a valid `<time add="2h" />` | Exactly 2 hours are added; Turn Time is not added on top for that turn. |
-| XML batch rejected due to an error | No explicit shift is applied. If turn processing continues, the Turn Time fallback applies; check any other commands in the rejected batch separately. |
-| User message with no model reply | The assistant fallback step does not apply. |
-| Turn save failure | The clock stays unchanged and is rechecked once saving recovers. |
+| Opening greeting without a time command | With Runtime Fallbacks enabled, an uninitialized clock can start at the configured time (09:00 by default) without adding Turn Time. With the setting off, the greeting alone does not start the clock. |
+| Ordinary reply without a time command | With Runtime Fallbacks enabled, apply Turn Time. With the setting off, retain the current time. |
+| Reply with `<time add="2h" />` | Add two hours in either mode. |
+| Rejected XML batch | The fallback can apply if reply processing continues and Runtime Fallbacks is enabled. |
+| Player message without a narrator reply | Turn Time does not apply. |
+| Failure to save the turn | The clock retains its previous state. |
 
-The **Turn Time** setting in **Chat Settings → Generation** can be configured per linked character from 0 to 60 minutes in 1-minute steps. At 0, ordinary replies without a `<time>` tag leave the clock untouched while explicit XML jumps and manual commands still work.
-
-Because Turn Time is saved on the character's settings, that step applies across all of their chats, while each conversation keeps its own clock counter. Reopening a chat never re-adds already counted time, whereas editing messages or swiping to another reply variant recalculates it.
+Set the character’s Turn Time in **Chat Settings → Generation**. The range is 0 to 60 minutes in one-minute steps. The configured step belongs to the character, and each chat keeps its own clock. Manual time commands work in either mode.
 
 <a name="section-mechanics-time-resolution"></a>
 

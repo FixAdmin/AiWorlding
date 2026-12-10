@@ -102,6 +102,21 @@ The runtime can perform millions of arithmetic operations in one turn. Before it
 
 In a regular roleplay chat, the runtime sends the provider one assembled request, without a tool loop or a wait for extra model calls. One well-built payload gets one reply.
 
+## How a turn works
+
+AIWORLDING builds a request from the scene, relevant memories, and the current game state. In an ordinary turn, the narrator writes the scene and sends game commands in one reply. The engine validates the commands and saves their effects with that reply. Switching to a saved alternative restores its state for the next turn.
+
+```mermaid
+flowchart LR
+    P["Player action"] --> C["Build context"]
+    C --> N["Narrator"]
+    N -->|Scene and commands| R["Apply game rules"]
+    R --> S["Save effects with reply"]
+    S -->|Selected state| C
+```
+
+[Read the architecture guide](docs/runtime-approach.md) · [Explore the full interactive map](https://www.aiworlding.app/docs/architecture-diagrams/viewer.html?map=architecture-map&lang=en)
+
 ## Getting started
 
 1. [Download and install AIWORLDING for Windows](https://www.aiworlding.app/en/download).

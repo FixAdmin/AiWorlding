@@ -49,18 +49,18 @@ Aliases work identically to the primary command names. If a command does not app
 
 ## Request an image with /imagen
 
-1. Connect an image source and wait for the current assistant reply to finish.
-2. Open the chat and select the variant of the latest reply you want to illustrate.
-3. Type `/imagen` (or the alias `/image` or `/img`) followed by a short visual description.
-4. Send the command and follow the generation card under the assistant reply.
+1. Connect the image source and wait for the assistant's current response to complete.
+2. Open the appropriate chat and select the last answer to which the picture refers.
+3. Enter `/imagen` (or `/image` or `/img`) and a short visual description.
+4. Send a team and monitor the generator card for the assistant's response.
 
-For example: `/imagen Stone bridge in rain, warm lantern light, view from the riverbank.` The command adds an image card to the latest completed reply. It does not add a message to chat history, and the image is not automatically attached to the next model request.
+For example, `/imagen Empty highway diner at 2 a.m. A neon sign flickers. The edge of the windshield is in frame.` The team adds an illustration card to the last completed answer, and the replica doesn't appear in the correspondence history, and the image itself doesn't attach to the next request of the model.
 
-Manual generation works even when Image Guidance is off, as long as an image source is configured. Image Guidance only prompts the model to suggest illustrations on its own. See [Image Generation](images.md) for details on jobs and retries.
+The manual start works even when the Image Guidance is turned off: a sufficiently customized image source. [generating images](images.md).
 
-> **Check the active variant before running**
+> **Check the active option before launching**
 >
-> Without a completed assistant reply or a text description, the command will not start generation.
+> Without a completed response from the assistant or a description text, the command will not start the generation.
 
 ## See also
 

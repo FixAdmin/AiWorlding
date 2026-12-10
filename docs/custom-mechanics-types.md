@@ -25,18 +25,18 @@ Any of the six types updates from model XML commands, and Resource can also drai
 
 ## XML command examples for each type
 
-Substitute your own Tag key in the XML command. The examples below show how the model updates each type; check current state in Mechanics Console.
+In the XML command, set your Tag key. The examples below show how the model updates each type; the current state is checked in Mechanics Console.
 
-| Type and example key | XML command | What happens |
+| Type and example of key | XML command | What's going on? |
 | --- | --- | --- |
-| Counter: reputation | `<stat name="reputation" add="15" />` | Adds 15 to reputation within the configured bounds. |
-| Resource: stamina | `<stat name="stamina" add="-5" />` | Reduces the stamina pool by 5. |
-| Progression: experience | `<stat name="experience" add="240" />` | Adds experience and carries excess into higher tiers. |
-| Status markers: conditions | `<flag name="conditions" add="poisoned" />` | Adds the poisoned marker using the &lt;flag /> tag. |
-| Collection: supplies | `<stat name="healing_potion" collection="supplies" add="2" />` | Places two potions into the supplies collection. |
-| Task tracker: relic_hunt | `<quest name="find_relic" track="relic_hunt" status="completed" />` | Closes the find_relic task in the relic_hunt tracker as completed. |
+| Counter: reputation | `<stat name="reputation" add="15" />` | It adds 15 to the reputation within its boundaries. |
+| Resource: stamina | `<stat name="stamina" add="-5" />` | Reduces the stamina by five. |
+| Progression: experience | `<stat name="experience" add="240" />` | It adds experience and carries the excess to the next level. |
+| Status markers: conditions | `<flag name="conditions" add="poisoned" />` | Adds a poisoned marker through the &lt;flag /> tag. |
+| Collection: trunk_gear | `<stat name="spare_fuse" collection="trunk_gear" add="2" />` | Adds two spare protectors to the toolkit. |
+| Task tracker: case_leads | `<quest name="verify_alibi" track="case_leads" status="completed" />` | Closes the verify_alibi function in the case_leads tracker with the result completed. |
 
-Click Command reference in the editor for the full set of operations for your type, including setting an exact value, clearing, and removing. The key name in the command must match the definition's Tag key. Commands still apply even if the definition's anchor is not included in the current prompt.
+The complete set of operations for the selected type (including setting the exact value, clearing and deleting) opens the Command reference button in the editor. The key name in the command must match the Tag key definition. The command is used even if the anchor of this definition is not inserted into the current query.
 
 <a name="section-custom-mechanics-types-common"></a>
 
@@ -224,36 +224,36 @@ To let the model see active markers, add an anchor such as `{conditions_state}` 
 
 ## Entry names and quantities
 
-| Field | What it sets | Default and limits |
+| The field | What's that? | Default and Restrictions |
 | --- | --- | --- |
-| Allow quantities | Allows specifying a quantity above 1 in commands and shows the count in the UI. | Enabled by default. When disabled, additions and removals accept only 1, and set accepts 0 or 1. |
-| Maximum entry name length | Character limit for each entry's name. | Defaults to 80 characters. Limits one name's length; does not limit the total number of entries in the collection. |
+| Allow quantities | Allows you to specify a number greater than 1 in the command and shows a number in the interface. | It's on by default. When you turn it off, the addition and the expense take only 1, and the installation takes ⁇ 0 or 1. |
+| Maximum entry name length | The name length of each entry in characters. | By default, 80 characters. Limits the length of one name; the total number of positions in this collection does not limit the field. |
 
-A collection starts empty. Each entry is keyed by its name: for example, "healing_potion" and "rope" are stored separately. With quantities enabled, adding again sums the count, spending reduces it, and dropping to zero removes the entry from the list.
+The collection starts empty. The key to each record is its name: for example, ⁇ spare_fuse ⁇ and ⁇ tow_cable ⁇ are stored separately.
 
-> **Disabling Allow quantities hides counts without deduplicating additions**
+> **The Allow quantities disabled disguises the number, but does not make the records unique**
 >
-> If you turn off Allow quantities, adding the same entry by 1 twice still accumulates an internal count of 2, even though the UI does not show the number. A single removal drops it to 1, keeping the line in place. To remove an entry completely in one step, delete it by key or set quantity to 0; if you want pure present/absent states, use Status markers.
+> If you disable Allow quantities, two additions of one position per 1 will still accumulate inside the number 2, although the interface does not extract the number. A single expense will reduce it to 1, leaving the line in place.
 
-If an entry is longer than Maximum entry name length, the update is rejected. There is no separate cap on the number of distinct entries inside a collection.
+If the record is longer than the specified Maximum entry name length, the update is rejected.
 
 <a name="section-extra-custom-mechanics-collection-custom-mechanics-collection-example"></a>
 
 ## Example: camp supplies
 
-1. Create a Collection named Supplies with tag key supplies.
-2. Keep Allow quantities enabled so potions and torches are counted by unit.
-3. Adjust Maximum entry name length if needed so names do not turn into long descriptions.
-4. Verify entries and quantities in Mechanics Console; if the list needs to be cleared completely for a chat, use Reset state.
+1. Create a Collection ⁇ Tools in the trunk with trunk_gear key.
+2. Leave Allow quantities on so that the spare protectors and tow ropes count as pieces.
+3. If necessary, limit the maximum entry name length so that the names do not become long descriptions.
+4. Compare the positions and numbers in Mechanics Console; if the list needs to be completely voided for chat, use the Reset state.
 
-| Operation on healing_potion | Remaining in collection |
+| Operation over the spare_fuse | Remains in the collection |
 | --- | --- |
-| Add 2 to an empty collection | 2 |
-| Add 1 more | 3 |
-| Spend 1 | 2 |
-| Spend 5 | 0 (entry removed) |
+| Add 2 to the empty collection | 2 |
+| Add another 1 | 3 |
+| Spending 1 | 2 |
+| Spending 5 | 0 (position deleted) |
 
-A set command like `set="4"` immediately replaces the current number with 4 regardless of whether it was 2 or 10. Remaining counts never drop below zero.
+The `set="4"` setup command immediately replaces the current number with 4 regardless of whether it was previously 2 or 10.
 
 <a name="section-extra-custom-mechanics-collection-custom-mechanics-collection-state"></a>
 
@@ -284,24 +284,24 @@ If you need a list of items with quantities instead of tasks with outcomes, choo
 
 ## Example: relic hunt
 
-1. Create a Task tracker named Relic hunt with tag key relic_hunt.
-2. The list starts empty; the first task appears after an XML command using the tracker key.
-3. Use a persistent task key like find_relic and a short description so the model updates that specific entry.
-4. After finishing with completed, failed, or cancelled, check the outcome in Mechanics Console; to clear the whole tracker in a chat, run Reset state.
+1. Create Task tracker's case evidence with the case_leads key.
+2. First, the list is empty; the first task appears after the XML command with the tracker key.
+3. Enter a permanent key for a task like verify_alibi and a short description so that the model can update that particular record.
+4. After completing with the result completed, failed or cancelled, check the result in Mechanics Console; to cancel the entire tracker in the chat, run the Reset state.
 
-While the task is active, the entry stores its key, description, and active status. When the scene wraps up, a command with the same `find_relic` key changes the status to completed (or another final outcome) without touching neighboring tasks.
+As long as the task is active, the record keeps the key, description, and active status. When the scene comes to an end, the command with the same key `verify_alibi` changes the status to completed (or other final outcome) without assigning adjacent tasks.
 
-> **Final statuses and rewards**
+> **Final status and awards**
 >
-> Task tracker accepts three final outcomes: completed, failed, and cancelled. Unlike built-in Quest, this type has no reward field, so the model must grant items using a separate command.
+> Task tracker accepts three final outcomes: completed, failed and cancelled. Unlike the built-in Quest, this type has no reward field, so the issue of model items needs to be formatted by a separate team.
 
 <a name="section-extra-custom-mechanics-quest-track-custom-mechanics-quest-track-state"></a>
 
 ## Checking in the console and passing into prompts
 
-The current task list for the selected chat is visible in Mechanics Console. There you can close or delete a single task or clear the entire list with the Reset state button while keeping the definition in the library. These entries do not appear in the built-in Quests list.
+The current list of tasks in the selected chat is displayed in Mechanics Console. There you can close or delete a single task or clear the entire list by pressing the Reset state button; the definition in the library is kept.
 
-To keep the model aware of active tasks, add an anchor such as `{relic_hunt_state}` to Mechanics state template or card text and check the assembled prompt in Prompt Preview.
+To help the model remember the active instructions, add an `{case_leads_state}`-like anchor in Mechanics state template or the card text and check the assembly in Prompt Preview.
 
 ## See also
 

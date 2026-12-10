@@ -6,15 +6,15 @@ Speaker tags link lines inside a reply to character names so the chat labels and
 
 ## How XML speaker tags work
 
-A speaker tag indicates who says a line. You set the name in the `speaker` attribute, such as `<p speaker="Mara">We need to leave.</p>`. The chat hides the XML markup itself, links the line to Mara, and styles it in her color.
+The speaker tag indicates who is pronouncing the replica. The name is given in the `speaker` attribute, such as `<p speaker="Hanna">The backup generator just tripped again.</p>`. The chat hides the XML character itself, links the fragment to Hanna's name and colors the replica.
 
-The tag applies to a line inside a message, so multiple characters can alternate within one reply without creating separate cards or new conversations.
+The tag refers to a replica within a message: multiple characters can alternate in one response without creating separate cards or new conversations.
 
-Spell a character's name the same way every time. The app binds color and label to the exact name string, so changing the spelling creates a new speaker.
+Write one participant's name the same way. The app links the color and signature to the name line, so changing the spelling will create a new speaker.
 
-> **Tags come from the model's reply**
+> **The mark comes from the model's answer.**
 >
-> To make the model output speaker tags, add Speaker Tags formatting instructions to your active chat rules. The app supports the XML markup covered in this guide.
+> Add the Speaker Tags format instruction to the active chat rules for the speaker tag.
 
 <a name="section-speaker-tags-formats"></a>
 
@@ -22,17 +22,15 @@ Spell a character's name the same way every time. The app binds color and label 
 
 | XML | When to use | Example |
 | --- | --- | --- |
-| `<p speaker="Name">…</p>` | Tagged spoken paragraph. The closing tag ends the line. | `<p speaker="Mara">I'll check the bridge.</p>` |
-| `<q speaker="Name">…</q>` | Quoted speech attributed to the same speaker name. | `<q speaker="Mara">I'll check the bridge.</q>` |
-| `speaker="?"` | Speaker is unknown and no specific character name is assigned. | `<p speaker="?">Who's there?</p>` |
+| `<p speaker="Name">…</p>` | A paragraph marked by the speaker. The closing tag ends the sentence. | `<p speaker="Hanna">The generator cut out again.</p>` , please . |
+| `<q speaker="Name">…</q>` | A line inside a quote with the same name as the speaker. | `<q speaker="Hanna">The generator cut out again.</q>` , please . |
+| `speaker="?"` | The speaker is unknown, the name of a particular character is not assigned. | `<p speaker="?">Anyone in the radio room?</p>` , please . |
 
-Always close each tagged paragraph with `</p>`. If a tag is left open, speaker attribution can bleed onto following lines until the next tag. A closed tag keeps action beats between lines as ordinary text.
+Always close the paragraph marked with the `</p>` tag. If the tag is not closed, the speaker's belonging can move to the next tag.
 
-When two characters are in a scene, close each line separately: `<p speaker="Torvin">Easy. I'm Torvin Stonebeard. We were waiting for you.</p>` and `<p speaker="Celestine">Good morning. Are you the new guildmaster? I'm Celestine.</p>`.
+When there's two of you on stage, close each line separately: `<p speaker="Hanna">The backup generator just tripped again.</p>` and `<p speaker="Kenji">Don't touch the breaker. Check the fuel line first.</p>`.
 
-*Torvin's lines use his color and short left bar; consecutive lines with the same tag omit the label. Switching to Celestine gets her color and the Celestine: label.*
-
-Use only lowercase `p` and `q` tags with the `speaker` attribute. Extra attributes such as `npc` do not assign a character role.
+Use only tag names `p` and `q` in the lower register and attribute `speaker`External attributes such as `npc` It's not a character role.
 
 <a name="section-speaker-tags-colors"></a>
 

@@ -4,6 +4,7 @@
 
 - [Quick Start](start.md)
 - [Core Concepts](concepts.md)
+- [Architecture of a turn](runtime-approach.md)
 - [Connecting a Model](api.md)
 - [AIWORLDING Privacy and Terms of Use](legal.md)
 - [Feature Availability](availability.md)

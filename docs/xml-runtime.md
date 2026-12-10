@@ -6,9 +6,9 @@ XML runtime links spoken lines to speakers and updates world state from model co
 
 ## How an XML runtime reply is structured
 
-Speech markup uses a speaker tag like `<p speaker="Mara">Here are your three coins.</p>`, while state updates use commands like `<item name="gold" add="3" />`. Speaker tags and mechanics commands work independently of each other. For an example of a System update card, see [Inventory](mechanics.md#section-inventory).
+Use `<p speaker="Hanna">They brought three fuses.</p>` to mark dialogue and `<item name="spare_fuse" add="3" />` to update inventory. Speaker tags and game commands are processed independently. The [Inventory guide](mechanics-inventory.md) shows a System update card.
 
-Multiple commands can be grouped inside a `<runtime>…</runtime>` block, though standalone supported tags inside reply text are also recognized. Arbitrary invented tags are ignored by the engine; collections and custom tasks are also written only via the `collection` and `track` attributes inside `<stat>` and `<quest>`.
+Commands can appear as individual tags in the reply. The `<runtime>…</runtime>` wrapper is optional. Use `collection` on `<stat>` for collections and `track` on `<quest>` for custom tasks.
 
 | XML tag | Applies to | Short example |
 | --- | --- | --- |
@@ -23,33 +23,64 @@ Multiple commands can be grouped inside a `<runtime>…</runtime>` block, though
 
 To have the model write the tags you need, add examples and conditions to any card field included in the prompt ([where to write command formatting rules](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select)), and under Chat Settings → Systems → Narrative Director → Runtime mode select XML runtime. After a reply arrives, inspect Prompt Preview and Mechanics Console.
 
+<a name="section-turn-examples"></a>
+
+## Two turns with XML commands
+
+### The Sector B airlock
+
+> I fit a spare oxygen cell and head for the outer airlock.
+
+It takes forty-five minutes to reach the airlock. The panel shows a storm warning. The outer door will lock in two hours.
+
+```xml
+<time add="45m" />
+<item name="oxygen_cell" remove="1" />
+<note name="airlock_window" ttl="2h">The Sector B outer airlock will lock in two hours.</note>
+```
+
+The engine advances the clock 45 minutes, removes the cell from inventory, and saves the note. A template with `{notes_block}` passes on the warning and remaining time. After two in-game hours the note drops out of the block. The narrator plays out the door locking.
+
+### The bartender’s call
+
+The player sends the suggested reply “Check when the call came in” with `[interrogation 1d20+3 dc=15 adv]`. The engine rolls before the narrator answers. In this variant, the check succeeds.
+
+> The bartender checks the log. “The call came later. Two in the morning. Pier four.”
+
+```xml
+<note name="dock_meeting" ttl="4h">The case changes hands at 02:00 on pier 4.</note>
+<instruction activate="investigation" />
+```
+
+The note carries the time and place forward. If the route with activation command `investigation` is enabled in Prompt Router, its instructions appear in the next request.
+
 <a name="section-xml-runtime-missing"></a>
 
 ## Fallback when a command is missing
 
-| Missing from reply | What the app does |
+| What's not to blame? | What the app does |
 | --- | --- |
-| Inventory command | The item list and quantities remain unchanged, even if a character hands over coins in prose. |
-| Custom Mechanics command | Custom values keep their old numbers and state. Only a Resource with a time-based rate changes along with the clock. |
-| Time command in a normal reply | The character's Turn Time or the default step runs. Missing items and other commands are not inferred. |
-| Scenario completion signal | The active Narrative Director directive stays open until a valid outcome arrives or its story deadline expires. |
-| speaker attribute | The line has no explicitly assigned speaker. Visual reading cues do not write XML back into saved text. |
+| Inventory teams | The list and the number of items remain the same even if the character in the text has stretched out the coins. |
+| Custom Mechanics teams | The user performance remains the same, and only the Resource will move with the speed of time. |
+| Time commands in normal response | When Runtime Fallbacks is turned on, the engine uses Turn Time's character or the general app step. |
+| Scenario signal about completion | Narrative Director's Active Directory remains open until the end of the game. |
+| The speaker seals | The replica has no clearly designated speaker. Visual reading cues don't add XML to the saved text. |
 
-Fallbacks do not cover every command: the clock moves forward five minutes via Turn Time, whereas coins promised in prose without an `<item>` tag never reach the inventory. Always confirm results in the state panels.
+For example, if Runtime Fallbacks is turned on and the five-minute step of the clock moves from 09:00 to 09:05, the promised coins will only be in inventory on `<item>`'s accepted command.
 
 <a name="section-xml-runtime-invalid"></a>
 
 ## What happens when a command has an error
 
-XML runtime reads recognized commands in order. A bad parameter or a conflict between commands can leave other valid commands in effect. If broken markup makes a tag unreadable, the app cannot extract a command from it. Write `key &amp; pass` in a note to store “key &amp; pass”.
+XML runtime reads recognizable commands in order. A record with an incorrect parameter or a conflict between commands can leave the neighboring correct commands in force. If the tag is damaged so that the tag cannot be distinguished, the application will not receive a command from it. `key &amp; пропуск`to keep the key &amp; apos; pass.
 
-After rejection, service XML is often stripped from the visible message, while System update cards appear only for Inventory, Quest, and Custom Mechanics events that actually applied. If a command tag vanished from the reply without a System update card or updated console numbers, the command did not execute.
+After the deviation, the service XML is often cut out of the visible text, but the System update card appears only for real-world Inventory, Quest and Custom Mechanics events. If the command tag is missing from the replica, and there are no System update cards or updated numbers in the console, the command does not work.
 
-When reply processing continues without a valid `<time>` tag, the clock gets the standard Turn Time step. After an error, inspect Inventory, World Clock, Mechanics Console, and Narrative Director status separately.
+If the response continues to be processed without an allowable tag `<time>`, the spare step Turn Time only applies to the Runtime FallbacksAfter the error, check the inventory. World Clock, Mechanics Console and status Narrative Director I'm going to do this one by one.
 
-> **Check state before retrying**
+> **Check before repeating**
 >
-> If an error appears, verify syntax in Model commands or Command reference and update your model instructions. Before retrying an action, inspect current values so you do not grant an item or points twice.
+> If you see an error, check the syntax in Model commands or Command reference and correct the model instructions. Before you start again, check the current values so you don't accidentally count the object or score twice.
 
 <a name="section-xml-runtime-related"></a>
 
