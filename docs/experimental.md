@@ -44,11 +44,9 @@ Preview behavior depends on the family: Instructions After Chat History and Scen
 
 The editor lists the placeholders for the current family. For example, `{registered_names_list}` inserts character names wherever that placeholder is available. To customize a built-in template, copy it and add one rule while keeping its response format. Ask Summary to keep names and debts, Dynamic Lorebook to update a place when its owner changes, and Volume Rollover to open on the consequences of the last scene. In Instructions After Chat History, ask the model to leave decisions to the player. In Scene Direction, give the storyteller room to build toward the deadline. Open Preview to see the resulting request.
 
-#### Independent toggles and retired editors
+#### Automatic Dynamic Lorebook updates
 
 Presets guide how the model processes the chapter. The Lorebook entries setting in Smart Context → Summaries controls automatic Dynamic Lorebook updates.
-
-The Markup, Speaker &amp; Service prompt presets editor is currently inactive, and presets saved there previously do not affect requests; there is also no separate Chat Tool Schema editor, because Service Tag Tool Schema controls tool delivery to the provider. Chat still detects and renders [Speaker Tags](chat-speaker-tags.md) whenever they appear in replies.
 
 #### Recovering from errors
 

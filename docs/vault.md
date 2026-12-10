@@ -37,7 +37,7 @@ Open the **Prompt Vault** tab from the top Gallery bar (web and LAN modes requir
 | Search / Clear | Searches prompt text and metadata; Clear restores the current collection contents. |
 | Breadcrumbs / Back | Moves up one level or back to the vault root while keeping your position. |
 | Characters / All Media | Switches between character folders and the shared media library (Custom, Generated, Inline Media, Other Media). |
-| Folder card | Opens a character folder or collection (legacy folders created manually the old way are not shown). |
+| Folder card | Opens a character folder or collection. |
 | Prompt card | Opens bundle details using keyboard, mouse, or touch. |
 | Order and scrolling | Newer collections and bundles appear first, sorted alphabetically when timestamps match; additional items load as you scroll. |
 | Volume | Adjusts and remembers video playback volume. |
@@ -89,7 +89,7 @@ The confirmation dialog explicitly states whether only the link or the object it
 
 #### Upload limits
 
-Added media goes through format and size checks; importing arbitrary archives with a legacy folder layout into Prompt Vault is not supported.
+Added media goes through format and size checks.
 
 <a name="section-media"></a>
 
