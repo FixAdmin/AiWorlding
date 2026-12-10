@@ -14,13 +14,23 @@ Separating these layers lets you run long stories, compare reply variants, and b
 
 <a name="section-a-conversation-example"></a>
 
-## How a scene comes together
+## What happens over 100 messages
 
-Suppose you open a guide character and play as an explorer. The guide's personality lives in the character card, your name and hero notes come from your persona, city lore sits in a Lorebook, and the current encounter unfolds in the chat. If mechanics are enabled, the clock and inventory track concrete scene facts separately.
+Imagine a long chat with mechanics, Smart Context, and Narrative Director enabled. The numbers refer to chat messages. The export shows summaries and other background results at the point where they appeared. Chapters close based on text length and can close after a large advance in story time.
 
-When you send a line, the app bundles recent messages, instructions, and matching memory fragments into one request. Anything left out of that bundle is invisible to the model on that turn.
+**1–30. At the city gate.** At 09:00 on the first story day, the guard asks for 30 gold. Say you offer twenty. In V2, Prompt Router puts the bargaining rules next to that line. When you start talking about the road, the storyteller can still see how the bargaining worked while that line is in recent history. One reply variant spends the gold. The other takes a detour, which the narrator can record with `<time add="2h" />`. The backend applies it and saves 11:00 for that variant. Switching replies recalculates the clock and inventory from the selected events. The chapter reaches its token limit at message 30. [Prompt Router](prompt-router.md) · [Response variants](variants.md).
 
-Need to change your hero's name? Edit the persona. Want to tweak the guide's voice? Open the character card. Fixing a fact about the city? Edit the Lorebook. To explore another turn of events, switch variants or fork a branch.
+**What the model sees after the detour.** When an active template requests `{time_now_line}` in XML mode, the world state includes `<time day="1" time_of_day="11:00" elapsed="2h" />`. The elapsed time is measured from the story’s start at 09:00. Recent history can show `<time set="11:00" />` alongside the reply that ended the detour. The narrator can tell the current time and when a specific event happened. Thirty messages can cover a few story minutes, and one accepted time jump can take the scene to the next morning. [World Clock](mechanics-time.md).
+
+**31–58. Inside the city.** With the default setting, the chapter becomes eligible for background summarization ten messages later. The model writes a full summary, a short summary, and one continuity hook. The backend saves them and indexes the summary for search. If Dynamic Chat Lorebook is enabled and there is a relevant fact, a separate job can update the gate’s entry with the new guard captain. The second chapter closes at message 58. Both requests start with the same general rules and the full chapter text, so the provider can reuse that part from its prompt cache. Task-specific instructions follow the chapter. [Smart Context](smart-context.md) · [Dynamic Chat Lorebook](lorebooks.md#section-dynamic).
+
+**59–88. Back at the gate.** It is now the second story day. If Earlier Player Lines selects your promise at the gate, the prompt can show it under `[Day 1]`. The narrator can place it in yesterday’s scene. The third chapter closes at message 88. If auto-planning runs, Narrative Director sends a separate request with ready summaries and current state. Its `[WORLD_TIME]` section can read `Current in-world time: Day 2, Morning (09:30)`. [Narrative Director](narrative.md).
+
+**89–100. The next arc begins.** Suppose the first directive activates at 09:30 on day two and lasts an hour and a half. Scene Direction gives the narrator the arc, current stage, and deadline `Story day 2, 11:00`. The new captain wants to talk before the guard changes. The backend checks that deadline against the chat’s world clock, whether ten replies or one long time jump bring the scene to 11:00. Seeing the current time and the deadline gives the narrator room to develop the scene over several turns and start the conversation when it fits.
+
+The captain gives you a pass. Alongside the reply, the narrator sends `<item name="gate_pass" add="1" />`. The backend adds the pass to the inventory. On later turns, a template with `{inventory_now_block}` can show the model `<item name="gate_pass" amount="1" />`.
+
+At 10:00 on day two, you learn the guide will return at 10:00 the following day. The narrator leaves itself a reminder `<note name="guide_return" ttl="1d">The guide will appear on day three at 10:00 at the earliest.</note>`. While the note is active, a template with `{notes_block}` gives the narrator the reminder and its remaining duration. At 10:00 on day three, the note drops out of the prompt.
 
 <a name="section-settings-scope-example"></a>
 

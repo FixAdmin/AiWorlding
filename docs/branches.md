@@ -44,7 +44,7 @@ Branching is enabled by default. On mobile, Fork from here opens from the messag
 
 ## What happens next
 
-Once created, a branch runs as an independent chat with its own settings, persona, memory, and events.
+The branch starts with the chapter summaries and Dynamic Chat Lorebook entries available at the fork point. It reuses compatible embeddings, and the remaining indexing can continue after the new chat opens. From there, the branch has its own clock, events and memory.
 
 <a name="section-background"></a>
 
@@ -64,7 +64,7 @@ Each node in the tree opens an independent conversation: messages from one branc
 
 #### Check Fork Health
 
-If integrity issues or an incomplete task occur, open Fork Health, run the suggested recovery action, and wait for the final status.
+If copying is interrupted and the notification offers **Open branch health**, open it and choose the recovery action shown. For support, copy the error text and code from the notification.
 
 A warning in this panel does not erase an already-completed conversation. Copy the error text from the panel if you need to investigate why it failed.
 

@@ -77,6 +77,8 @@ When the story itself should set how long a scene takes, the model includes a `<
 | `<time add="30m" />` | Advances the clock by 30 minutes. |
 | `<time add="2h" />` | Logs a two-hour march, trip, or wait. |
 | `<time add="1d" />` | Skips a full in-game day. |
+| `<time add="3d" />` | Advances three story days and keeps the same time of day, such as from Day 2 at 18:00 to Day 5 at 18:00. |
+| `<time set="07:30" day="+3" />` | Moves the scene to 07:30 three story days later, such as from Day 2 at 18:00 to Day 5 at 07:30. |
 
 Specify in your card instructions which scenes should move the clock noticeably more than casual talk, such as sleep, travel, or long waits ([where to put command rules](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select)). Describing a journey in prose without an XML command leaves only the fallback step on the clock. Open Gallery → Custom Mechanics → System → Time for the full list of examples.
 

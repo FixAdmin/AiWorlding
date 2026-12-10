@@ -44,7 +44,7 @@ On exit, the editor saves the session chat and commits card changes; if a critic
 
 In Full Edition, open **External chat** beside **Test** and choose **Copy workflow**. Paste it into the AI chat you use and ask for the change you want. If your assistant works with files, choose **Download workflow (.md)**.
 
-Paste the returned JSON into the Character AI Editor chat input. Valid edits apply on paste. Open **Review** to see the changes and undo them if needed. If you’ve since edited the card in AIWORLDING, use **Copy current card** to bring the same external chat up to date.
+Paste the returned JSON into the Character AI Editor input. For example, `{"format":"edits","edit":{"set":{"name":"Iona"}}}` renames the character to Iona. You can edit card text, greetings, linked Lorebooks and custom mechanics on AIWORLDING cards. Pasting saves valid edits immediately. Open **Review** to compare and undo them. If you changed the card in the app in the meantime, copy its current state back into the external chat.
 
 <a name="section-apply"></a>
 

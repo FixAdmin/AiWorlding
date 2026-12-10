@@ -18,7 +18,7 @@ Each editor prepares text or schemas for later use and does not start background
 
 1. Open **Settings → Experimental** and pick the module family card you want.
 2. Select a preset in the list to load it into the editor (Selected): official options are read-only, so create a blank variant with **New** or copy an existing one with **Clone / Duplicate**.
-3. Edit the name and body while watching validation warnings: the name is required and, together with the text, must fit within the family limits.
+3. Enter a name and the text. Scene Direction, Summary, Dynamic Lorebook and Volume Rollover default to 50 custom presets per family, 64 characters per name and 50,000 per template field.
 4. Click **Use** on the option you want and wait for activation so it receives the **Active** badge and takes effect on requests.
 
 Selected handles viewing and editing in the editor only, whereas requests use the preset marked Active. A custom preset's name and body autosave after editing and blur, and pending edits save before closing or switching tabs. New and Clone may be disabled if custom preset creation is blocked in config or you hit the preset cap; deleting your own preset asks for confirmation.
@@ -32,7 +32,7 @@ Selected handles viewing and editing in the editor only, whereas requests use th
 | Summary prompts | Chapter summary template and prompt preview. | Card appears unless disabled in config; generating summaries requires Smart Context jobs and an eligible model profile. |
 | Dynamic Lorebook prompts | Prompt template and preview for the Dynamic Lorebook writer. | In Full, automatic updates after a summary require a positive Lorebook entries limit in Smart Context and a working model. |
 | Volume Rollover prompts | Template for preparing the next conversation volume. | Card appears when available and not disabled in config; editing the template does not trigger a rollover. |
-| Service Tag Tool Schema | Provider tool schema, extra fields, and delivery parameter preview. | Present on this tab; schema contents depend on the selected provider and tool mode. |
+| Service Tag Tool Schema | The tool name, description and JSON Schema for its arguments. For example, `{"type":"object","properties":{},"additionalProperties":false}` describes an empty argument object. Preview shows how the tool name, description, parameters and tool choice are sent to the provider. | Present on this tab; schema contents depend on the selected provider and tool mode. |
 
 Beyond those six families, Global Instructions and Start Correction appear on the tab when enabled. The Context Pyramid card opens the [Context Pyramid editor](settings-context-pyramid.md), while [Prompt Router](prompt-router.md) opens as a standalone tool outside Experimental.
 
@@ -42,7 +42,7 @@ The Preset profiles switcher at the top of Experimental swaps a bundle of nine p
 
 Preview behavior depends on the family: Instructions After Chat History and Scene Direction display the rendered instruction text; Summary prompts, Dynamic Lorebook prompts, and Volume Rollover prompts assemble a sample model request using context available for that task; and Service Tag Tool Schema shows delivery details and opens raw provider parameters on demand.
 
-The list of available placeholders beside the editor applies only to the open family. For example, `{registered_names_list}` inserts character names from the current conversation, while Volume Rollover prompts offer placeholders for summaries, recent messages, and current Lorebook state. Check each placeholder's description and verify the preview output, since the same template wording receives different context across tasks; validation warnings catch missing placeholders but do not guarantee how a model follows instructions.
+The editor lists the placeholders for the current family. For example, `{registered_names_list}` inserts character names wherever that placeholder is available. To customize a built-in template, copy it and add one rule while keeping its response format. Ask Summary to keep names and debts, Dynamic Lorebook to update a place when its owner changes, and Volume Rollover to open on the consequences of the last scene. In Instructions After Chat History, ask the model to leave decisions to the player. In Scene Direction, give the storyteller room to build toward the deadline. Open Preview to see the resulting request.
 
 #### Independent toggles and retired editors
 

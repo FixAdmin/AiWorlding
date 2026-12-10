@@ -95,7 +95,7 @@ Added media goes through format and size checks; importing arbitrary archives wi
 
 ## View media
 
-Click a thumbnail to open the original file fullscreen and inspect details with zoom. If the item is linked to a character, the viewer header shows that character's name and avatar. Media from chats may open as read-only.
+Click a thumbnail to open the original file fullscreen and inspect details with zoom. If the item is linked to a character, the viewer header shows that character's name and avatar. Media from chats may open as read-only. Desktop Prompt Vault imports images such as PNG, JPEG, GIF and WebP, and videos such as MP4 and WebM. The default import limit is 2 GiB per file.
 
 <a name="section-cleanup"></a>
 

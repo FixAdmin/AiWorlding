@@ -63,11 +63,11 @@ If readiness is not confirmed because no model is selected or an index is incomp
 
 | Field | Effect and default value |
 | --- | --- |
-| Minimum chapter size / Maximum chapter size | Set the chapter size in tokens. The default minimum is 10,000 and the default maximum is 16,000. If you raise the minimum above the maximum, the app raises the maximum to match. |
+| Minimum chapter size / Maximum chapter size | Set the chapter size in tokens. The default minimum is 10,000 and the maximum is 16,000. Between those thresholds, a single confirmed jump of at least six in-world hours closes the chapter. A new day or a long journey can start a fresh chapter. Raising the minimum above the maximum also raises the maximum. |
 | After close | Number of messages kept in normal context after a chapter closes before a summary is prepared (default 10). If the recent tail gets shorter, the latest finished summary returns to history and stays there until the message count reaches the threshold again; when set to 0, summaries are not brought back this way. |
 | Chapter summary length | Target size of the detailed summary: 50 to 10,000 words, default 800 words. |
-| Micro-summary length | Target size of the short summary; default 150 words. |
-| Lorebook entries | Maximum new entries per summary: 0 to 10, default 5. Setting 0 disables automatic entry creation while keeping earlier entries. |
+| Micro-summary length | Target length of the short summary, 150 words by default. The summary records what happened (“the old captain left town”). The continuity hook gives the storyteller an open thread (“the new captain is waiting at the gate”). |
+| Lorebook entries | Caps the entries the model can propose in one pass, including new entries and updates. Range 0–10, default 5. Set it to 0 to turn off automatic updates. |
 
 These settings apply globally to memory preparation, and the Reset button restores the section defaults. To manually recalculate or recompress an individual chapter, open that chat's Technical settings.
 
@@ -145,7 +145,7 @@ Even in the Normal state, retrieval may return nothing on a specific turn if no 
 
 Open **Settings → Smart Context → Earlier Player Lines**. The module is on by default.
 
-The count of ordinary recent messages is controlled by a separate setting. When you turn off Earlier Player Lines, adding earlier lines stops while your configured character limit stays saved.
+This module brings back the player’s exact words from earlier in the story. It picks the most recent eligible lines first, up to the limit, then presents them in chronological order so the storyteller can follow how your decision changed. The count of ordinary recent messages is controlled by a separate setting. When you turn off Earlier Player Lines, adding earlier lines stops while your configured character limit stays saved.
 
 #### Set the maximum length
 

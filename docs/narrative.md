@@ -12,13 +12,45 @@ Say you promised to repay a debt several chapters ago. The Director can build a 
 
 A template from the Scenario Presets library sets the planning rules. The narrator reports that the active directive is fulfilled with `<arc_directive status="fulfilled" />`. [If the model does not report an outcome](narrative.md#section-extra-narrative-fallbacks-narrative-fallbacks-signals).
 
+<a name="section-planner-context"></a>
+
+## How the planner builds its context
+
+Narrative Director makes a separate model request for a new arc. The Scenario preset supplies creative rules. The planner also gets the character’s name, description, and personality, the selected player persona, the day and time from World Clock, current inventory and quests, and active Runtime Notes. It gets enabled entries from workspace, character, and chat lorebooks. The chat’s dynamic lore has its own section within the shared lore budget.
+
+The planner reads current-volume chapter summaries in chronological order, with full summaries for recent chapters where the budget allows and shorter summaries for older ones. A new volume can also provide one canonical recap of the previous volume. The request uses summaries for story history, without expanding raw messages or archived volumes. The planner sees the previous arc’s overall scenario and final status. Summaries establish what happened, and current state takes precedence for facts that can change. If an old summary says you have a key and current inventory shows you gave it away, the new arc follows your inventory.
+
+<a name="section-storyteller-context"></a>
+
+## How the arc reaches the storyteller
+
+The planner returns an overall scenario and a chronological sequence of directives. Universal suggests one to six directives and a total of 72–168 in-world hours. The scenario connects the stages through cause and effect. Each directive sets a near-term event and a duration in story hours.
+
+Through Scene Direction, the storyteller receives the full scenario as backstage guidance and the details of the current directive. Characters learn about events as the story unfolds. The direction is anchored where the storyteller first uses it. Later turns and Regenerate reuse that position. If the context window or a summary removes the anchor and only newer messages remain in recent history, the direction goes before them.
+
+<a name="section-world-clock-and-transitions"></a>
+
+## How World Clock and turns advance the arc
+
+World Clock records the chat’s story time. Accepted Time commands advance it, with Turn Time supplying the configured step when the reply gives no duration. The current directive’s deadline is measured from its actual activation. Separate turn-count rules determine when the app can accept `fulfilled`, when it can open the next stage, and the normal gap between stages. Event times written in the scenario guide the storyteller.
+
+Suppose a two-hour directive starts at 09:00. At 09:30 the storyteller writes that a creditor has called in a debt and reports `fulfilled`. The player’s response can come later. With Wait for Deadline on, the next stage waits for 11:00 and the normal turn conditions. With it off, the next stage can activate in the same update. If no outcome is reported, the next check at or after 11:00 closes the directive as expired. `cancelled` ends the whole arc. [More about World Clock and Turn Time](mechanics-time.md).
+
+<a name="section-timeline-consistency"></a>
+
+## What changes with reply variants and new volumes
+
+The chat has one visible timeline. When you select another reply, edit a message, or delete one, the app rebuilds arc state from the events still valid in that timeline. An outcome from a discarded variant stops determining the current stage.
+
+A new volume can carry continuity through its canonical recap. Its next plan uses the new volume’s current clock, inventory, quests, and chapter summaries. The old directive’s placement in the previous volume stays with that history.
+
 <a name="section-enable"></a>
 
 ## Enabling
 
 > **Defaults are enabled**
 >
-> By default, global Narrative Director, Enabled for this chat, and Auto Plan are enabled. Running the planner requires a connected model; editing a preset does not start an arc.
+> Narrative Director, Enabled for this chat and Auto Plan are on by default. With the default settings, automatic planning for the first arc starts after three closed chapters. Planning needs a working model profile. You can also request an arc from the chat panel.
 
 <a name="section-presets"></a>
 
@@ -132,7 +164,7 @@ TTL expiration closes an overdue directive so the planner can check conditions f
 | Wait for Deadline enabled | Even after fulfilled, the next directive waits for the previous directive's calculated deadline (start time plus TTL), then checks the minimum turn count and step pause. |
 | Wait for Deadline disabled | The next waiting directive can start on the same update immediately after a valid fulfilled signal, bypassing the usual turn pause. |
 | fulfilled signal arrived too early | Before the minimum number of active turns passes, the signal is not counted and the current directive continues running. |
-| Wait deadline could not be computed | In Wait for Deadline mode, the next directive keeps waiting until time state becomes clear. |
+| The previous directive has no recorded activation time | The app checks the ordinary turn and transition cooldown rules. |
 | Next step conditions not met | The next directive stays queued as expected while the story progresses. |
 
 Default app rules require at least 1 active turn before a valid fulfilled signal and a 1-turn pause between normal transitions; these thresholds are set in app configuration and cannot be edited in the chat panel.

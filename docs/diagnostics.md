@@ -38,7 +38,7 @@ If a needed fact is missing from the preview, check the selected persona, Lorebo
 
 #### Copy details and check privacy
 
-Use Refresh, Copy details, Copy diagnostics, or diagnostic export wherever those buttons appear. Exports can include message text, file names, and other personal data, so review the file before sharing and never add API keys.
+Chat diagnostics exports as JSON. Use Refresh, Copy details, Copy diagnostics, or diagnostic export wherever those buttons appear. Exports can include message text, file names, and other personal data, so review the file before sharing and never add API keys.
 
 ### Chat technical settings
 

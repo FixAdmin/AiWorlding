@@ -64,7 +64,7 @@ Keyword matching checks your latest message and works right away with no extra m
 
 Open **Settings → Smart Context → World memory** and find **Entry duration**. With **Recent history** selected, an activated lorebook entry goes next to the message that triggered it. When that message leaves recent history in the prompt, its lore leaves with it.
 
-In message-count mode, an entry stays for the number of messages you set. Upgrading keeps your existing mode until you switch it.
+In **Messages** mode, the insertion stays in context for the selected number of messages. In either mode, the entry stays in the book and can trigger again on a matching line.
 
 <a name="section-tokens"></a>
 
@@ -78,7 +78,7 @@ The counter estimates how many tokens the entry's name and text take under the a
 
 ### Dynamic Chat Lorebook
 
-Open Dynamic Chat Lorebook from Chat Settings → Memory (the Lorebook Activation section). This panel applies only to the current chat. In Full, a chapter summary can trigger updates to this chat’s lorebook. Set the limit in Settings → Smart Context → Summaries → Lorebook entries. The default is 5. Set it to 0 to stop automatic updates and keep saved entries.
+Open Dynamic Chat Lorebook in Chat Settings → Memory, under Semantic Lorebooks. In the full edition it updates after a chapter summary. If the captain of the guard changes, for example, the entry for the gate can pick up the new captain’s name. Set the number of proposals per pass under Settings → Smart Context → Summaries → Lorebook entries.
 
 Regular Lorebooks work independently and stay active even when Dynamic Chat Lorebook is off. When auto-processing is enabled, closing a chapter can create a new entry, update lines, or append text to an existing entry.
 
@@ -88,9 +88,9 @@ Switch between the Entries and Logs tabs; search filters whichever list is activ
 
 Refresh reloads the panel data, and Back or Close returns to the previous screen. If there are no entries or events yet, the list stays empty.
 
-#### Rename, edit, or delete an entry
+#### Rename or delete an entry
 
-When editing is available for an entry, change the Entry name field directly in the detail card; the new name autosaves. Wait for the save status to finish, and if saving pauses or fails, fix the reported issue before switching to another entry. Which fields are editable (key, content, Aliases) depends on the entry itself.
+The panel shows each entry’s contents and aliases for the open conversation. You can rename an entry. Your name stays when you roll the entry back to an earlier revision. Its contents can be updated when a later chapter is processed.
 
 To remove an entry from this chat, click Delete Entry, check its name in the confirmation dialog, and confirm. Deletion runs only after confirmation and affects only the current conversation (if the story brings the topic up again while sync is enabled, the entry may reappear). If deletion fails, the error stays next to the panel. Manual edits do not turn on automatic generation for future chapters.
 

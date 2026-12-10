@@ -111,7 +111,7 @@ After confirmation, Delete removes only the app's profile settings, keeping your
 | Field on screen | What it sets |
 | --- | --- |
 | API workflow JSON | The ComfyUI API workflow graph run by the local server. |
-| Slot bindings JSON | Maps app parameters to nodes and inputs in the selected ComfyUI graph. |
+| Slot bindings JSON | Maps app parameters to graph inputs. For example, `{"slot":"positive_prompt","node_id":"3","path":["inputs","text"]}` puts the prompt in `inputs.text` on node `3`. Take the node ID and path from your Workflow JSON. |
 
 These fields appear only for ComfyUI local; other adapters have no shared manual request fields. Verify the JSON syntax and graph node bindings, then run a test generation.
 

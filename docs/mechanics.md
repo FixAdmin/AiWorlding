@@ -50,7 +50,7 @@ Switching personas affects future model requests without changing messages alrea
 
 A sent message with an applied skill displays a bar showing its name and avatar; hover or focus it to read the instruction. Armed skill selection is stored per conversation and per persona.
 
-Cooldown is measured on the in-game clock and starts only after the assistant reply completes successfully: stopping or failing a reply does not start cooldown. If saving the selection fails, the list stays open so you can try again. Check world state afterward to verify any effects.
+Choose one skill from the active persona per turn. Cooldown starts on the world clock once the reply is saved. Regenerate uses the original turn’s instruction, so you can try another reply without using the skill a second time. Check the result in the world state.
 
 [Creating skills, Cooldown, and D20 checks](personas.md#section-skills)
 

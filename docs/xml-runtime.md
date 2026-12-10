@@ -20,7 +20,6 @@ Multiple commands can be grouped inside a `<runtime>…</runtime>` block, though
 | `<flag>` | Status markers | `<flag name="conditions" add="poisoned" />`, `remove`, `clear="true"` |
 | `<arc_directive>` / `<scenario>` | Narrative Director directives | `<scenario status="awaiting\|fulfilled\|cancelled" />` |
 | `<instruction>` | Prompt Router routes | `<instruction activate="combat" />`, `<instruction status="cancelled" />` |
-| `<event>` | Configured Event action | `<event name="configured_command" />` |
 
 To have the model write the tags you need, add examples and conditions to any card field included in the prompt ([where to write command formatting rules](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select)), and under Chat Settings → Systems → Narrative Director → Runtime mode select XML runtime. After a reply arrives, inspect Prompt Preview and Mechanics Console.
 
@@ -42,7 +41,7 @@ Fallbacks do not cover every command: the clock moves forward five minutes via T
 
 ## What happens when a command has an error
 
-All XML commands in a single reply are validated together as one batch. If one tag has a syntax error, an unknown attribute, or an unsupported name, the engine may reject the whole batch along with valid commands beside it.
+XML runtime reads recognized commands in order. A bad parameter or a conflict between commands can leave other valid commands in effect. If broken markup makes a tag unreadable, the app cannot extract a command from it. Write `key &amp; pass` in a note to store “key &amp; pass”.
 
 After rejection, service XML is often stripped from the visible message, while System update cards appear only for Inventory, Quest, and Custom Mechanics events that actually applied. If a command tag vanished from the reply without a System update card or updated console numbers, the command did not execute.
 

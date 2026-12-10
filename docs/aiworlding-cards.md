@@ -84,7 +84,7 @@ Test opens an isolated sandbox. It stays out of the regular chat list and does n
 
 After confirmation, **Reset Test chat** clears the sandbox conversation and draft. Deleting an individual line removes it from Test only. You cannot switch greetings while generation is in progress.
 
-Test follows the same rules as regular chat: an empty Tool Prompt disables that guidance. Character AI Editor on an AIWORLDING card can edit Tool Prompt text, while Tool Name, State template, and mechanic definitions must be edited manually.
+In Test, an empty Tool Prompt turns off the model’s command guide. In AI Editor, you can ask to update the Tool Prompt or create a custom mechanic on an AIWORLDING card.
 
 <a name="section-transfer"></a>
 

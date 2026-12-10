@@ -1,13 +1,13 @@
 # Built-in mechanics
 
-Built-in mechanics track story time, inventory, quests, and temporary conversation notes, and send one-off events and scenario statuses.
+Built-in mechanics track story time, inventory, quests, and temporary conversation notes, and report scenario status.
 
 <a name="section-mechanics-system-library-open"></a>
 
 ## Open a built-in mechanic
 
 1. In Gallery, open Custom Mechanics.
-2. Under System, select Time, Inventory, Quest, Note, Event, or Scenario.
+2. Under System, select Time, Inventory, Quest, Note, or Scenario.
 3. Review the description, Model commands list, and XML runtime change example.
 
 Cards under System are read-only so you can check command syntax. If you need custom rules, create a definition under Custom using one of six types: Counter, Resource, Progression, Status markers, Collection, or Task tracker.
@@ -18,10 +18,9 @@ Cards under System are read-only so you can check command syntax. If you need cu
 | Inventory | Balances by item key. | Changes item quantity; removes the line at zero or below. |
 | Quest | Built-in quest entries. | Creates a quest offer, moves it to active once accepted, then closes it with an outcome. Closing a quest does not add its reward to Inventory automatically. |
 | Note | Temporary conversation notes. | Keeps text until replaced, deleted, or expired by story hours. |
-| Event | A one-off action. | Fires a configured signal without creating persistent state. |
 | Scenario | A scenario lifecycle signal. | Reports directive status to Narrative Director; has no state anchor of its own. |
 
-Time, Inventory, Quest, and Note are inserted into the prompt through their anchors in Mechanics state template when the template itself is included via `{mechanics_state}`. Event and Scenario act as signals and do not appear in the state template. [How to show state and commands to the model](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select).
+Time, Inventory, Quest, and Note are inserted into the prompt through their anchors in Mechanics state template when the template itself is included via `{mechanics_state}`. Scenario reports directive status to Narrative Director. [How to show state and commands to the model](mechanics-controls.md#section-extra-mechanics-presets-mechanics-presets-select).
 
 View the full Model commands list for built-in systems directly on their cards under System, and for custom mechanics open Command reference in the Prompt connection panel.
 
@@ -61,20 +60,6 @@ Open Custom Mechanics → System → Note to check Model commands. A repeat comm
 Add the `{notes_block}` anchor to Mechanics state template: it outputs active notes with their remaining lifetime, and stays empty when no notes are active. The rendered template replaces `{mechanics_state}` in the prompt.
 
 Active entries appear in Chat Settings → Systems → Mechanics Console → Runtime Notes. The `<note>` tags are stripped from the message text after processing and do not create a System update card.
-
-<a name="section-extra-mechanics-system-event-mechanics-system-event-use"></a>
-
-## What the signal looks like
-
-Custom Mechanics → System → Event shows the command template `<event name="configured_command" />`. The card is a reference showing tag syntax: the example name refers to an action already configured in the app and does not create a new action in the library.
-
-An Event command triggers one-time handling and stays in the event log, but creates no persistent state and has no anchor for Mechanics state template.
-
-<a name="section-extra-mechanics-system-event-mechanics-system-event-limits"></a>
-
-## When to pick another tool
-
-If a change must accumulate or persist across turns as a number, pool, marker, list, or task, create a custom mechanic of the matching type. For story arc transitions, use Scenario; Event commands never automatically add anything to Inventory or Quest.
 
 <a name="section-extra-mechanics-system-scenario-mechanics-system-scenario-status"></a>
 

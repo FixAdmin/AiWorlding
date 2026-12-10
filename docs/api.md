@@ -119,7 +119,7 @@ If the route list fails to load, check the model ID, key, and connection to Open
 | --- | --- |
 | Custom request fields | A top-level JSON object containing extra parameters not shown in the standard profile form. |
 
-Custom request fields validates syntax and type: anything other than a JSON object will not save. Parameter support depends on the server, so unknown fields may be ignored or rejected.
+For **Custom**, enter the base URL of an OpenAI-compatible server, for example `http://127.0.0.1:8045/v1`. Use your server’s address and port. If it requires a key, enter it under **API key**. AIWORLDING sends it in the `Authorization: Bearer …` header. **Custom request fields** accepts extra JSON parameters supported by your server. Custom request fields validates syntax and type: anything other than a JSON object will not save. Parameter support depends on the server, so unknown fields may be ignored or rejected.
 
 #### When to adjust advanced fields
 

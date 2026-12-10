@@ -5,6 +5,7 @@
 - [Quick Start](start.md)
 - [Core Concepts](concepts.md)
 - [Connecting a Model](api.md)
+- [AIWORLDING Privacy and Terms of Use](legal.md)
 - [Feature Availability](availability.md)
 - [Demo vs Full Edition](preview-edition.md)
 - [Glossary](glossary.md)

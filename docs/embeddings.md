@@ -103,7 +103,7 @@ Model downloads, index building, and repairs show progress and can be cancelled.
 | Chapters | Separate minimum similarity percentage for matched chapters. |
 | Messages | Separate minimum similarity percentage for matched messages. |
 
-Each slider sets a cutoff from 0 to 100%. A higher cutoff lets fewer accidental matches through, while a lower cutoff captures more material, including weaker links.
+Each threshold ranges from 0 to 100%. Start with the defaults: Lorebook 45%, Chapters 50%, Messages 55%. Raise a threshold if you get too many unrelated results. Lower it if relevant details go missing when they are phrased differently.
 
 Starting thresholds can differ across installations. Check your current numbers before editing and adjust one threshold at a time.
 

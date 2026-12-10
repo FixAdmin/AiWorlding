@@ -16,7 +16,7 @@ The Storage tab shows the data directory path for the current installation and t
 2. Inspect the app data folder path.
 3. Click Open folder to open that directory in your system file explorer.
 
-If the folder fails to open, check the error text and verify your account permissions for that path. This section only displays the location and opens the folder; you cannot move the database or create a backup from here.
+The standard installation uses a folder named `com.aiworlding.app`. On Windows it is under `%APPDATA%`, on macOS under `~/Library/Application Support`, and on Linux under `$XDG_DATA_HOME` (usually `~/.local/share`). Storage shows the path for your installation. To back up your data, open the folder from Storage, quit AIWORLDING and copy the entire folder. `data/aiworlding.db` holds the library and chats, `media/blobs` holds media originals, and `logs/` holds logs. On the new computer, find the path in Storage, quit the app, set its current folder aside and put the backup in its place. Add your keys again under Settings → API.
 
 <a name="section-settings-storage-benchmark"></a>
 
